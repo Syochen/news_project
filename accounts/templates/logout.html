@@ -1,0 +1,16 @@
+{% extends "newsapp/base.html" %}
+
+{% block title %}ログアウト{% endblock %}
+
+{% block header_title %}ログアウトしました{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col py-4">
+            <h3>ログアウトしました</h3>
+            <p><a href="{% url 'newsapp:index' %}">トップページへ</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

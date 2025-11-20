@@ -1,0 +1,31 @@
+{% extends 'newsapp/base.html' %}
+{% load static %}
+
+{% block title %}ニュース詳細{% endblock %}
+
+{% block header_style %}
+{% if news.image %}
+  background-image: url({{ news.image.url }});
+{% else %}
+  background-image: url({% static 'newsapp/assets/img/about-bg.jpg' %});
+{% endif %}
+{% endblock %}
+
+{% block header_title %}{{ news.title }}{% endblock %}
+{% block header_subtitle %}{{ news.author.username }} - {{ news.created_at|date:"Y-m-d" }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      {% if news.image %}
+      <img src="{{ news.image.url }}" class="card-img-top" alt="{{ news.title }}">
+      {% endif %}
+      <div class="card-body">
+        <p class="card-text">{{ news.content }}</p>
+        <a href="{% url 'newsapp:index' %}" class="btn btn-secondary mt-3">一覧に戻る</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
